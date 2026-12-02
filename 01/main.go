@@ -1,16 +1,16 @@
 package main
 
 import (
+	"advent-of-code-2026/internal/helpers"
 	"log"
 	"maps"
-	"os"
 	"slices"
 	"strconv"
 	"strings"
 )
 
 func main() {
-	inputIds := parseInput(readInput())
+	inputIds := parseInput(helpers.ReadInput("01/input.txt"))
 
 	part1(inputIds)
 	part2(inputIds)
@@ -32,14 +32,6 @@ func part2(inputIds []string) {
 	product := multIds(commonIds)
 
 	log.Println("Part 2:", product)
-}
-
-func readInput() string {
-	data, err := os.ReadFile("input.txt")
-	if err != nil {
-		log.Fatal("Error reading input file", err)
-	}
-	return string(data)
 }
 
 func parseInput(input string) []string {
