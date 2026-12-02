@@ -12,28 +12,26 @@ import (
 func main() {
 	inputIds := parseInput(readInput())
 
-	idCounts := make(map[string]int)
-	for _, id := range inputIds {
-		idCounts[id]++
-	}
+	part1(inputIds)
+	part2(inputIds)
+}
 
-	ids := slices.Collect(maps.Keys(idCounts))
+func part1(inputIds []string) {
+	idMap := buildIdMap(inputIds)
+	sortedIds := sortIdCounts(idMap)
+	commonIds := sortedIds[len(sortedIds)-3:]
+	product := multIds(commonIds)
 
-	slices.SortFunc(ids, func(a string, b string) int {
-		return idCounts[a] - idCounts[b]
-	})
+	log.Println("Part 1:", product)
+}
 
-	product := 1
-	commonIds := ids[len(ids)-3:]
-	for _, id := range commonIds {
-		idInt, err := strconv.Atoi(id)
-		if err != nil {
-			log.Fatal("Failed to convert string id to int", id, err)
-		}
-		product *= idInt
-	}
+func part2(inputIds []string) {
+	idMap := buildIdMap(inputIds)
+	sortedIds := sortIdCounts(idMap)
+	commonIds := sortedIds[:3]
+	product := multIds(commonIds)
 
-	log.Println(product)
+	log.Println("Part 2:", product)
 }
 
 func readInput() string {
@@ -47,4 +45,34 @@ func readInput() string {
 func parseInput(input string) []string {
 	trimmed := strings.TrimSpace(input)
 	return strings.Split(trimmed, "\n")
+}
+
+func buildIdMap(ids []string) map[string]int {
+	idCounts := make(map[string]int)
+	for _, id := range ids {
+		idCounts[id]++
+	}
+	return idCounts
+}
+
+func sortIdCounts(idCounts map[string]int) []string {
+	ids := slices.Collect(maps.Keys(idCounts))
+
+	slices.SortFunc(ids, func(a string, b string) int {
+		return idCounts[a] - idCounts[b]
+	})
+
+	return ids
+}
+
+func multIds(ids []string) int {
+	product := 1
+	for _, id := range ids {
+		idInt, err := strconv.Atoi(id)
+		if err != nil {
+			log.Fatal("Failed to convert string id to int", id, err)
+		}
+		product *= idInt
+	}
+	return product
 }
