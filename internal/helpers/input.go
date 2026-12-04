@@ -3,6 +3,7 @@ package helpers
 import (
 	"log"
 	"os"
+	"strings"
 )
 
 func ReadInput(path string) string {
@@ -10,5 +11,5 @@ func ReadInput(path string) string {
 	if err != nil {
 		log.Fatal("Error reading input file", err)
 	}
-	return string(data)
+	return strings.TrimSpace(string(data))
 }
