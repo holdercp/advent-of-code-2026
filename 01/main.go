@@ -1,70 +1,23 @@
 package main
 
 import (
-	"advent-of-code-2026/internal/helpers"
 	"log"
-	"maps"
-	"slices"
-	"strconv"
-	"strings"
+
+	"advent-of-code-2026/internal/helpers"
 )
 
 func main() {
-	inputIds := parseInput(helpers.ReadInput("01/input.txt"))
+	ids := parseInput(helpers.ReadInput("01/input.txt"))
 
-	part1(inputIds)
-	part2(inputIds)
-}
-
-func part1(inputIds []string) {
-	idMap := buildIdMap(inputIds)
-	sortedIds := sortIdCounts(idMap)
-	commonIds := sortedIds[len(sortedIds)-3:]
-	product := multIds(commonIds)
-
-	log.Println("Part 1:", product)
-}
-
-func part2(inputIds []string) {
-	idMap := buildIdMap(inputIds)
-	sortedIds := sortIdCounts(idMap)
-	commonIds := sortedIds[:3]
-	product := multIds(commonIds)
-
-	log.Println("Part 2:", product)
-}
-
-func parseInput(input string) []string {
-	trimmed := strings.TrimSpace(input)
-	return strings.Split(trimmed, "\n")
-}
-
-func buildIdMap(ids []string) map[string]int {
-	idCounts := make(map[string]int)
-	for _, id := range ids {
-		idCounts[id]++
+	answer1, err := part1(ids)
+	if err != nil {
+		log.Fatal(err)
 	}
-	return idCounts
-}
+	log.Println("Part 1:", answer1)
 
-func sortIdCounts(idCounts map[string]int) []string {
-	ids := slices.Collect(maps.Keys(idCounts))
-
-	slices.SortFunc(ids, func(a string, b string) int {
-		return idCounts[a] - idCounts[b]
-	})
-
-	return ids
-}
-
-func multIds(ids []string) int {
-	product := 1
-	for _, id := range ids {
-		idInt, err := strconv.Atoi(id)
-		if err != nil {
-			log.Fatal("Failed to convert string id to int", id, err)
-		}
-		product *= idInt
+	answer2, err := part2(ids)
+	if err != nil {
+		log.Fatal(err)
 	}
-	return product
+	log.Println("Part 2:", answer2)
 }
